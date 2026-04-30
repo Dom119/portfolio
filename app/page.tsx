@@ -19,8 +19,8 @@ export default function Home() {
           location={site.location}
         />
         <About paragraphs={site.about} skills={site.skills} />
-        <Experience items={site.experience} />
         <Projects items={[...site.projects]} />
+        <Experience items={site.experience} />
         <ContactForm email={site.email} />
       </main>
       <Footer

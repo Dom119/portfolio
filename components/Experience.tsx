@@ -20,7 +20,7 @@ export function Experience({ items }: { items: readonly Item[] }) {
     >
       <div className="mx-auto max-w-4xl">
         <h2 className="text-sm font-semibold uppercase tracking-widest text-[var(--accent)]">
-          What I&apos;ve done
+          Professional Experience
         </h2>
         <ul className="mt-10 space-y-12">
           {items.map((job) => (

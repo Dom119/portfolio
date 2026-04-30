@@ -76,61 +76,31 @@ export const site = {
         },
       ],
     },
-    {
-      company: "Personal project",
-      role: "Purrfect Market — e-commerce API",
-      period: "Ongoing",
-      intro:
-        "Backend-first Spring Boot API for an online store: session-based auth, role-based admin routes, transactional cart and checkout with inventory checks, Stripe Checkout for payments, and optional Resend email. A React + TypeScript SPA is the client—the API owns auth, data, payment orchestration, and admin rules.",
-      groups: [
-        {
-          title: "Stack & scope",
-          items: [
-            "Java 21, Spring Boot 3.x, Maven; Spring Web (REST), Spring Data JPA with H2 for development (schema portable to PostgreSQL for production-style deployments).",
-            "REST API with CORS; centralized patterns for controllers and DTOs so the SPA stays thin while the server enforces business rules.",
-          ],
-        },
-        {
-          title: "Security & API behaviour",
-          items: [
-            "Spring Security: public vs authenticated `/api/**` paths; `/api/admin/**` restricted to `ROLE_MAIN_ADMIN`; BCrypt for passwords.",
-            "Custom session filter rebuilds the security context from the HTTP session and reloads the user from the DB on each request so promotions and parallel sessions behave correctly.",
-            "`@RestControllerAdvice` maps authentication and validation-style failures to consistent HTTP statuses and JSON bodies.",
-          ],
-        },
-        {
-          title: "Domain, checkout & integrations",
-          items: [
-            "JPA entities and repositories for users (with groups), products, cart lines, orders, and order items; services use `@Transactional` for cart updates and checkout.",
-            "Checkout validates stock before order creation; Stripe Checkout session create/retrieve ties completion to orders using the Stripe Java SDK (e.g. metadata for `userId` and payment status).",
-            "Optional Resend integration via Spring `RestClient` for transactional or admin-style email (e.g. newsletter/welcome flows) when configured.",
-          ],
-        },
-      ],
-    },
   ],
-  /** Add `href` when your demo is ready; leave empty for “coming soon” cards. */
+  /** Add `href` when your demo is ready; leave empty for "coming soon" cards. */
   projects: [
-    {
-      title: "Enterprise DAM & marketing ops",
-      description:
-        "Feature work on IntelligenceBank’s core platform: structured content, profiler/records, approvals, compliance tooling, and cross-version (V2/V3) integrations.",
-      tech: "Elixir · PHP · React · Kafka",
-      href: "",
-    },
-    {
-      title: "Profiler, PDF & media pipelines",
-      description:
-        "Backend services and tooling for versioning, PDF output, conversions, and custom Docker-based PDF generation—with attention to staging vs. production parity.",
-      tech: "Elixir · Docker · MongoDB · Solr",
-      href: "",
-    },
     {
       title: "Purrfect Market",
       description:
-        "Personal Spring Boot e-commerce API: session auth, RBAC for admin, JPA domain model, stock-aware checkout, Stripe Checkout, global exception handling, optional Resend email.",
-      tech: "Java 21 · Spring Boot · JPA · Stripe",
-      href: "",
+        "Full-stack e-commerce platform for pet products. Customers browse, cart, and check out via Stripe; admins manage products, inventory, orders, reviews, and newsletters through a dedicated dashboard.",
+      tech: "Spring Boot · Java 21 · React · TypeScript · PostgreSQL · Stripe",
+      href: "https://purrfect-market.vercel.app/",
+      highlights: [
+        "Spring Boot REST API with dual Spring Security filter chains — public storefront routes and role-restricted admin paths, with a custom session filter ensuring correct behaviour across promotions and parallel sessions.",
+        "Transactional checkout validates stock before order creation; Stripe Checkout (Java SDK) ties payment completion to orders via metadata. Resend integration handles transactional and newsletter email via Spring RestClient.",
+        "React + TypeScript SPA with React Router and styled-components; admin dashboard covers product and inventory CRUD, order management with CSV export, review moderation, and user role promotion.",
+      ],
+      images: [
+        "/screenshots/user-landing-page.png",
+        "/screenshots/user-add-to-card.png",
+        "/screenshots/user-card-before-checkout.png",
+        "/screenshots/admin-product-management.png",
+        "/screenshots/admin-sale-management.png",
+        "/screenshots/admin-income-management.png",
+        "/screenshots/admin-newsletter-management.png",
+        "/screenshots/admin-review-management.png",
+        "/screenshots/admin-user-management.png",
+      ],
     },
   ],
 } as const;
